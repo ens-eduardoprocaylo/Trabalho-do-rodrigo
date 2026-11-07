@@ -1,0 +1,3 @@
+{% extends 'base.html' %}
+{% block title %}Aviso{% endblock %}
+{% block content %}<section class="center-page"><div class="empty-icon">!</div><h1>Não foi possível continuar</h1><p class="lead">{{ message }}</p><a class="btn btn-primary" href="{{ url_for('home') }}">Voltar ao início ↗</a></section>{% endblock %}

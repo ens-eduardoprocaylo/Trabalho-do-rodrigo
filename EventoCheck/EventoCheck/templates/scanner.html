@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Leitor · {{ event.titulo }}{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ url_for('admin') }}">← Voltar ao painel</a><div class="dashboard-heading"><div><div class="eyebrow">CREDENCIAMENTO</div><h1>Leitor de QR Code</h1><p class="muted">{{ event.titulo }} · {{ event.local }}</p></div><a class="btn btn-outline" href="{{ url_for('roster', event_id=event.id) }}">Ver inscritos</a></div>
+<div class="two-column scanner-layout"><section class="form-card"><div class="eyebrow">CÂMERA</div><h2>Escaneie o ingresso</h2><p class="muted">Posicione o QR Code do participante na área de leitura.</p>
+<div id="reader" class="reader"><div class="reader-fallback">▣<small>A câmera aparecerá aqui</small></div></div><button type="button" id="start-camera" class="btn btn-primary btn-wide">Iniciar câmera</button><button type="button" id="stop-camera" class="btn btn-outline btn-wide" hidden>Parar câmera</button>
+<div class="divider-label">OU DIGITE O CÓDIGO</div><form id="manual-form"><label for="code-input">Código do ingresso</label><input name="codigo" id="code-input" placeholder="EVCHK:..." autocomplete="off" required><button type="submit" class="btn btn-outline btn-wide">Confirmar check-in →</button></form></section>
+<section class="result-panel"><div class="eyebrow">RESULTADO</div><h2>Pronto para receber</h2><div id="result" class="scan-result scan-idle" role="status" aria-live="polite"><div class="scan-result-icon">⌁</div><h3>Aguardando leitura</h3><p>O resultado do credenciamento aparecerá aqui.</p></div><p class="hint">Um ingresso pode ser utilizado uma única vez. Tentativas duplicadas serão sinalizadas.</p></section></div>
+<script>window.EVENTOCHECK_SCANNER={eventId:{{ event.id|tojson }},csrf:{{ csrf_token()|tojson }}};</script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
+<script src="{{ url_for('static', filename='scanner.js') }}" defer></script>
+{% endblock %}

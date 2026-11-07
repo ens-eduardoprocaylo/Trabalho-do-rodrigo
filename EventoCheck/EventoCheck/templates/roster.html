@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Participantes · {{ event.titulo }}{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ url_for('admin') }}">← Voltar ao painel</a><div class="dashboard-heading"><div><div class="eyebrow">LISTA DE PARTICIPANTES</div><h1>{{ event.titulo }}</h1><p class="muted">{{ event.data_inicio|replace('T', ' às ') }} · {{ event.local }}</p></div><a href="{{ url_for('scanner', event_id=event.id) }}" class="btn btn-primary">▣ Abrir leitor de QR</a></div>
+<div class="stats stats-three"><div class="stat"><span>INSCRITOS</span><strong>{{ regs|length }}</strong></div><div class="stat"><span>CHECK-INS</span><strong>{{ regs|selectattr('realizado_em')|list|length }}</strong></div><div class="stat"><span>A ENTRAR</span><strong>{{ regs|rejectattr('realizado_em')|list|length }}</strong></div></div>
+<div class="filter-area"><label for="filtro">Buscar participante</label><input id="filtro" type="search" placeholder="Nome ou e-mail..." oninput="filterRows(this.value)"></div>
+<div class="data-card table-wrap"><table class="data-table" id="roster-table"><thead><tr><th>Participante</th><th>Inscrição</th><th>Telegram</th><th>Entrada</th></tr></thead><tbody>
+{% for p in regs %}<tr><td><b>{{ p.nome }}</b><small>{{ p.email }}</small></td><td>{{ p.criado_em[:16]|replace('T',' · ') }} UTC</td><td>{% if p.telegram_chat_id %}<span class="tag tag-green">Conectado</span>{% else %}<span class="tag">Não vinculado</span>{% endif %}</td><td>{% if p.realizado_em %}<span class="tag tag-green">✓ Realizado</span>{% else %}<span class="tag tag-amber">Pendente</span>{% endif %}</td></tr>{% endfor %}
+</tbody></table></div>
+<script>function filterRows(q){q=q.toLocaleLowerCase();document.querySelectorAll('#roster-table tbody tr').forEach(r=>r.hidden=!r.innerText.toLocaleLowerCase().includes(q))}</script>
+{% endblock %}

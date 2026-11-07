@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Inscrição realizada{% endblock %}
+{% block content %}
+<section class="center-page"><div class="success-icon">✓</div><div class="eyebrow">INSCRIÇÃO REALIZADA</div><h1>Você está na lista!</h1><p class="lead narrow">{{ reg.nome }}, sua participação no <strong>{{ reg.titulo }}</strong> foi registrada. Guarde seu ingresso para o dia do evento.</p>
+  <div class="pass-card"><div class="pass-header"><span>EVENTOCHECK PASS</span><span class="tag tag-green">CONFIRMADO</span></div>
+    <div class="qr-box"><img src="{{ qr_url(reg.token) }}" width="240" height="240" alt="QR Code individual para credenciamento"></div>
+    <h3>{{ reg.titulo }}</h3><p class="muted">{{ reg.data_inicio|replace('T',' às ') }} · {{ reg.local }}</p>
+    <code class="pass-code">{{ qr_payload }}</code>
+  </div>
+  {% if bot_link %}<a class="btn btn-primary btn-wide max-button" href="{{ bot_link }}" target="_blank" rel="noopener noreferrer">✈ Receber confirmação e QR no Telegram ↗</a><p class="hint">Importante: é necessário tocar no botão acima e iniciar o bot. Bots do Telegram não podem iniciar uma conversa com você sozinhos.</p>
+  {% else %}<div class="alert alert-info">O bot ainda não foi configurado pelo organizador. Use o QR Code exibido acima.</div>{% endif %}
+  <a class="back-link" href="{{ url_for('home') }}">← Voltar à agenda</a>
+</section>
+{% endblock %}

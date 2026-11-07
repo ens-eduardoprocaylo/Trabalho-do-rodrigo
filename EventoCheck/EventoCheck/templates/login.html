@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Acesso do organizador{% endblock %}
+{% block content %}
+<div class="center-page"><div class="form-card login-card"><div class="eyebrow">ÁREA RESTRITA</div><h1>Bem-vindo de volta</h1><p class="muted">Entre com a senha de organização para gerenciar eventos e credenciamento.</p>
+<form method="post"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><label for="senha">Senha do organizador</label><input type="password" id="senha" name="senha" placeholder="Sua senha" autocomplete="current-password" required autofocus><button class="btn btn-primary btn-wide" type="submit">Entrar no painel ↗</button></form></div></div>
+{% endblock %}

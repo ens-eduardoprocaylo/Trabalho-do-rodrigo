@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}{{ event.titulo }}{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ url_for('home') }}">← Voltar aos eventos</a>
+<div class="two-column signup-layout">
+  <section class="feature-panel">
+    <span class="chip">EVENTO</span><h1>{{ event.titulo }}</h1>
+    {% if event.descricao %}<p class="lead">{{ event.descricao }}</p>{% else %}<p class="lead">Garanta seu lugar neste encontro. Uma inscrição simples, um credenciamento sem filas.</p>{% endif %}
+    <div class="facts"><div class="fact"><span class="fact-icon">◷</span><div><small>DATA E HORÁRIO</small><strong>{{ event.data_inicio|replace('T', ' às ') }}</strong></div></div>
+      <div class="fact"><span class="fact-icon">⌖</span><div><small>LOCAL</small><strong>{{ event.local }}</strong></div></div>
+      <div class="fact"><span class="fact-icon">◎</span><div><small>VAGAS</small><strong>{% if event.vagas %}{{ event.vagas - event.inscritos }} disponíveis{% else %}Inscrições abertas{% endif %}</strong></div></div></div>
+  </section>
+  <section class="form-card"><div class="eyebrow">SEU INGRESSO DIGITAL</div><h2>Faça sua inscrição</h2><p class="muted">Preencha os dados para garantir sua participação.</p>
+    {% if event.vagas and event.inscritos >= event.vagas %}<div class="alert alert-error">As inscrições para este evento estão esgotadas.</div>{% else %}
+    <form method="post" action="{{ url_for('signup', event_id=event.id) }}">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <label for="nome">Nome completo</label><input id="nome" name="nome" type="text" placeholder="Como devemos chamar você?" minlength="2" maxlength="100" autocomplete="name" required>
+      <label for="email">Seu melhor e-mail</label><input id="email" name="email" type="email" placeholder="voce@exemplo.com" maxlength="254" autocomplete="email" required>
+      <button class="btn btn-primary btn-wide" type="submit">Confirmar inscrição ↗</button>
+      <p class="privacy">🔒 Seu QR Code terá um código único, sem dados pessoais expostos.</p>
+    </form>{% endif %}
+  </section>
+</div>
+{% endblock %}

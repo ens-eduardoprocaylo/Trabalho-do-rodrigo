@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Eventos{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-text">
+    <div class="eyebrow"><span class="pulse"></span> INSCRIÇÕES E CHECK-IN DIGITAL</div>
+    <h1>Menos filas.<br><span>Mais experiência.</span></h1>
+    <p>Inscreva-se em segundos, receba seu QR Code e aproveite o evento. O credenciamento nunca foi tão simples.</p>
+    <a class="btn btn-primary" href="#eventos">Explorar eventos <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="ticket">
+      <div class="ticket-top"><span>CHECK-IN EXPRESS</span><span class="ticket-check">✓</span></div>
+      <div class="ticket-title">Seu acesso<br>está garantido.</div>
+      <div class="ticket-code"><div class="qr-fake">{% for i in range(64) %}<i style="opacity:{{ 1 if (i * 7 + i // 8 * 3) % 5 != 1 else 0.08 }}"></i>{% endfor %}</div><div class="ticket-lines"><b>EventoCheck Pass</b><span>Um QR. Uma entrada.</span><small>◉ Pronto para entrar</small></div></div>
+    </div>
+    <div class="floating-tag">✦ Check-in em segundos</div>
+  </div>
+</section>
+<section id="eventos" class="events-section">
+  <div class="section-heading"><div><div class="eyebrow">AGENDA</div><h2>Encontre seu próximo evento</h2></div><div class="section-count">{{ events|length }} evento{{ '' if events|length == 1 else 's' }}</div></div>
+  {% if events %}
+  <div class="event-grid">
+    {% for event in events %}
+    <article class="event-card">
+      <div class="event-card-art"><span class="chip">INSCRIÇÕES ABERTAS</span><span class="art-symbol">✦</span></div>
+      <div class="event-card-body">
+        <div class="meta"><span>◷ {{ event.data_inicio|replace('T', ' · ') }}</span></div>
+        <h3>{{ event.titulo }}</h3>
+        <p class="muted">⌖ {{ event.local }}</p>
+        <div class="card-bottom"><span class="muted small">{% if event.vagas %}{{ event.inscritos }}/{{ event.vagas }} inscritos{% else %}{{ event.inscritos }} inscritos{% endif %}</span>
+        {% if event.vagas and event.inscritos >= event.vagas %}<span class="tag tag-red">Esgotado</span>{% else %}<a href="{{ url_for('event_page', event_id=event.id) }}" class="btn btn-small btn-primary">Inscrever-se ↗</a>{% endif %}</div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty"><div class="empty-icon">▤</div><h3>Nenhum evento cadastrado ainda</h3><p>Os próximos eventos aparecerão aqui assim que forem publicados pelo organizador.</p></div>
+  {% endif %}
+</section>
+<section class="how"><div class="eyebrow">COMO FUNCIONA</div><h2>Três passos para entrar</h2>
+  <div class="steps"><div class="step"><span>01</span><b>Inscreva-se</b><p>Escolha o evento e informe seus dados.</p></div><div class="step"><span>02</span><b>Receba seu QR</b><p>Abra o bot do Telegram para receber seu ingresso.</p></div><div class="step"><span>03</span><b>Faça check-in</b><p>Mostre o QR na entrada e receba as boas-vindas.</p></div></div>
+</section>
+{% endblock %}

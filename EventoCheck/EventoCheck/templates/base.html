@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1730">
+  <meta name="description" content="EventoCheck: inscrições inteligentes e check-in de eventos com QR Code.">
+  <title>{% block title %}EventoCheck{% endblock %} · EventoCheck</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="site-header">
+    <div class="shell nav-wrap">
+      <a class="brand" href="{{ url_for('home') }}" aria-label="EventoCheck, início">
+        <span class="brand-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.3 18 20 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span>evento<span class="brand-accent">check</span><small>EVENTOS SEM FILAS</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="{{ url_for('home') }}" class="nav-link">Eventos</a>
+        {% if session.get('admin') %}
+          <a href="{{ url_for('admin') }}" class="nav-link">Painel</a>
+          <form method="post" action="{{ url_for('logout') }}" class="inline-form">
+            <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+            <button type="submit" class="btn btn-small btn-ghost">Sair</button>
+          </form>
+        {% else %}
+          <a class="btn btn-small btn-outline" href="{{ url_for('login') }}">Área do organizador ↗</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+  <main class="shell main-content">
+    {% with msgs = get_flashed_messages(with_categories=True) %}
+      {% for kind, text in msgs %}<div class="alert {{ 'alert-ok' if kind == 'success' else 'alert-error' }}" role="alert">{{ text }}</div>{% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="shell footer"><span>© EventoCheck · Gestão de eventos simplificada</span><span>Feito para experiências sem filas.</span></footer>
+</body>
+</html>
